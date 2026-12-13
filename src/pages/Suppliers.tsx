@@ -3,7 +3,7 @@ import { useState, type SubmitEvent } from 'react';
 import { api } from '../api';
 import { useMe } from '../auth';
 import { Layout } from '../components/layout';
-import { Button, Card, ConfirmDelete, Field, FormError, input } from '../components/ui';
+import { Button, Card, ConfirmDelete, Field, FormError, Modal, input } from '../components/ui';
 import { useAction, useResource } from '../hooks';
 import { useToast } from '../toast';
 import type { Supplier } from '../types';
@@ -115,11 +115,9 @@ function SupplierForm({
     }
 
     return (
-        <Card className="mb-4 p-4">
-            <form onSubmit={(event) => void submit(event)} className="grid gap-3 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                    <FormError errors={errors} except={fields.map(([name]) => name)} />
-                </div>
+        <Modal title={supplier ? `Edit ${supplier.name}` : 'Add supplier'} onClose={onCancel}>
+            <form onSubmit={(event) => void submit(event)} className="grid gap-3">
+                <FormError errors={errors} except={fields.map(([name]) => name)} />
                 {fields.map(([name, label, type]) => (
                     <Field key={name} label={label} error={errors[name]}>
                         <input
@@ -131,15 +129,15 @@ function SupplierForm({
                         />
                     </Field>
                 ))}
-                <div className="flex gap-2 sm:col-span-2">
-                    <Button type="submit" loading={processing}>
-                        Save
-                    </Button>
+                <div className="flex justify-end gap-2">
                     <Button variant="secondary" onClick={onCancel}>
                         Cancel
                     </Button>
+                    <Button type="submit" loading={processing}>
+                        Save
+                    </Button>
                 </div>
             </form>
-        </Card>
+        </Modal>
     );
 }
