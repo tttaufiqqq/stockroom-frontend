@@ -6,3 +6,4 @@
 | Suppliers add/edit in modal | Done | Reuses the shared `Modal` from `components/ui.tsx`. |
 | Categories page matches Suppliers | Done | Full width, header "Add category" button, shared `Modal` form. |
 | Icons on all buttons | Done | Inline SVG set in `components/icons.tsx`, `icon` prop on `Button`, nav and link-buttons too. Text kept. |
+| Modal open animation | Done | 160ms fade, rise and scale in `index.css`; none on close; off for reduced motion. |
