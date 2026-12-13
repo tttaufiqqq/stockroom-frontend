@@ -9,12 +9,11 @@ const Categories = lazy(() => import('./pages/Categories'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Login = lazy(() => import('./pages/Login'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const ProductForm = lazy(() => import('./pages/ProductForm'));
 const ProductShow = lazy(() => import('./pages/ProductShow'));
 const Suppliers = lazy(() => import('./pages/Suppliers'));
 
-/** Signed-out visitors go to the login page; `catalog` pages are for admins. The API enforces both again. */
-function Protected({ catalog = false, children }: { catalog?: boolean; children: ReactNode }) {
+/** Signed-out visitors go to the login page; The API enforces access again. */
+function Protected({ children }: { children: ReactNode }) {
     const { me, loading } = useAuth();
     const location = useLocation();
 
@@ -24,10 +23,6 @@ function Protected({ catalog = false, children }: { catalog?: boolean; children:
 
     if (!me) {
         return <Navigate to="/login" state={{ from: location.pathname + location.search }} replace />;
-    }
-
-    if (catalog && !me.can.manage_catalog) {
-        return <Navigate to="/" replace />;
     }
 
     return children;
@@ -50,26 +45,10 @@ export default function App() {
                                 }
                             />
                             <Route
-                                path="/products/new"
-                                element={
-                                    <Protected catalog>
-                                        <ProductForm />
-                                    </Protected>
-                                }
-                            />
-                            <Route
                                 path="/products/:id"
                                 element={
                                     <Protected>
                                         <ProductShow />
-                                    </Protected>
-                                }
-                            />
-                            <Route
-                                path="/products/:id/edit"
-                                element={
-                                    <Protected catalog>
-                                        <ProductForm />
                                     </Protected>
                                 }
                             />

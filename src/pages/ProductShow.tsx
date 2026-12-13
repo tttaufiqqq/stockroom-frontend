@@ -1,11 +1,14 @@
-import { Icon } from '../components/icons';
-import { Link, useParams, useSearchParams } from 'react-router';
+import { useState } from 'react';
+import { useParams, useSearchParams } from 'react-router';
 
 import { useAuth, useMe } from '../auth';
+import { Icon } from '../components/icons';
 import { Layout } from '../components/layout';
 import { MovementForm } from '../components/movement-form';
-import { button, Card, formatDate, money, StockBadge } from '../components/ui';
+import { ProductFormModal } from '../components/product-form';
+import { Button, Card, formatDate, money, StockBadge } from '../components/ui';
 import { useResource } from '../hooks';
+import { useToast } from '../toast';
 import type { ProductDetail } from '../types';
 
 export default function ProductShow() {
@@ -14,20 +17,32 @@ export default function ProductShow() {
     const page = Math.max(1, Number(params.get('page')) || 1);
     const { data, error, reload } = useResource<ProductDetail>(`/products/${id}?page=${page}`);
     const { can } = useMe();
+    const toast = useToast();
+    const [editing, setEditing] = useState(false);
 
     return (
         <Layout
             title={data?.product.name ?? 'Product'}
             actions={
                 can.manage_catalog && (
-                    <Link to={`/products/${id}/edit`} className={button('secondary')}>
-                        <Icon name="pencil" />
+                    <Button variant="secondary" icon="pencil" onClick={() => setEditing(true)}>
                         Edit
-                    </Link>
+                    </Button>
                 )
             }
         >
             {error && <p className="text-sm text-red-700">{error.message}</p>}
+            {editing && data && (
+                <ProductFormModal
+                    product={data.product}
+                    onCancel={() => setEditing(false)}
+                    onDone={() => {
+                        setEditing(false);
+                        toast('Product saved.');
+                        reload();
+                    }}
+                />
+            )}
             {data && (
                 <Details
                     detail={data}

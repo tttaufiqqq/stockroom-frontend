@@ -117,7 +117,7 @@ describe('what each role sees', () => {
         visit('/');
 
         expect(await screen.findByText('Water')).toBeInTheDocument();
-        expect(screen.queryByRole('link', { name: 'Add product' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Add product' })).not.toBeInTheDocument();
     });
 
     it('shows them to an admin, with the open-alert count', async () => {
@@ -125,15 +125,25 @@ describe('what each role sees', () => {
 
         visit('/');
 
-        expect(await screen.findByRole('link', { name: 'Add product' })).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: 'Add product' })).toBeInTheDocument();
         expect(screen.getByText('3')).toBeInTheDocument();
     });
 
-    it('keeps staff out of the add-product page', async () => {
-        serve({ 'GET /me': [200, staff], 'GET /products': [200, [water]] });
+    it('adds a product in a modal without leaving the stock page', async () => {
+        serve({
+            'GET /me': [200, admin],
+            'GET /products': [200, [water]],
+            'GET /categories': [200, [{ id: 1, name: 'Drinks' }]],
+            'GET /suppliers': [200, [{ id: 1, name: 'Metro' }]],
+        });
 
-        visit('/products/new');
+        visit('/');
+        await userEvent.click(await screen.findByRole('button', { name: 'Add product' }));
 
-        await waitFor(() => expect(window.location.pathname).toBe('/'));
+        expect(await screen.findByRole('dialog', { name: 'Add product' })).toBeInTheDocument();
+        expect(window.location.pathname).toBe('/');
+
+        await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     });
 });

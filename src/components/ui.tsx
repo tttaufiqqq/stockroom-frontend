@@ -49,7 +49,17 @@ export function Button({
 }
 
 /** A native modal dialog: it traps focus, closes on Escape, and blurs the page behind it. */
-export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Modal({
+    title,
+    onClose,
+    wide = false,
+    children,
+}: {
+    title: string;
+    onClose: () => void;
+    wide?: boolean;
+    children: ReactNode;
+}) {
     const dialog = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
@@ -69,7 +79,7 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
                 onClose();
             }}
             onClick={(event) => event.target === event.currentTarget && onClose()}
-            className="m-auto w-full max-w-sm rounded-lg text-zinc-900 shadow-xl backdrop:bg-black/30 backdrop:backdrop-blur-sm"
+            className={`m-auto w-full ${wide ? 'max-w-2xl' : 'max-w-sm'} rounded-lg text-zinc-900 shadow-xl backdrop:bg-black/30 backdrop:backdrop-blur-sm`}
         >
             <div className="p-5">
                 <h2 className="mb-3 font-semibold">{title}</h2>

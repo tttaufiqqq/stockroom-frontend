@@ -1,12 +1,13 @@
-import { Icon } from '../components/icons';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 import { useMe, useAuth } from '../auth';
 import { Layout } from '../components/layout';
 import { MovementForm } from '../components/movement-form';
-import { Button, button, Card, input, Modal, StockBadge } from '../components/ui';
+import { ProductFormModal } from '../components/product-form';
+import { Button, Card, input, Modal, StockBadge } from '../components/ui';
 import { useResource } from '../hooks';
+import { useToast } from '../toast';
 import type { ProductStock } from '../types';
 
 type Filter = 'all' | 'low' | 'out';
@@ -30,6 +31,9 @@ export default function Dashboard() {
     const [search, setSearch] = useState('');
     const [filter, setFilter] = useState<Filter>('all');
     const [selected, setSelected] = useState<number | null>(null);
+    const [adding, setAdding] = useState(false);
+    const toast = useToast();
+    const navigate = useNavigate();
 
     const products = data ?? [];
     const term = search.trim().toLowerCase();
@@ -53,10 +57,9 @@ export default function Dashboard() {
             title="Stock"
             actions={
                 can.manage_catalog && (
-                    <Link to="/products/new" className={button()}>
-                        <Icon name="plus" />
+                    <Button icon="plus" onClick={() => setAdding(true)}>
                         Add product
-                    </Link>
+                    </Button>
                 )
             }
         >
@@ -139,6 +142,17 @@ export default function Dashboard() {
                     </tbody>
                 </table>
             </Card>
+
+            {adding && (
+                <ProductFormModal
+                    product={null}
+                    onCancel={() => setAdding(false)}
+                    onDone={(saved) => {
+                        toast('Product added.');
+                        void navigate(`/products/${saved.id}`);
+                    }}
+                />
+            )}
 
             {active && (
                 <Modal title={active.name} onClose={() => setSelected(null)}>
