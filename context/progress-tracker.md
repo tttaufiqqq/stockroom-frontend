@@ -8,3 +8,4 @@
 | Icons on all buttons | Done | Inline SVG set in `components/icons.tsx`, `icon` prop on `Button`, nav and link-buttons too. Text kept. |
 | Modal open animation | Done | 160ms fade, rise and scale in `index.css`; none on close; off for reduced motion. |
 | Product add/edit in modal | Done | `components/product-form.tsx` (`ProductFormModal`) replaces the `/products/new` and `/products/:id/edit` pages. Modal gained a `wide` prop. |
+| Documentation set | Done | `docs/` index, architecture, backend-integration, the-three-repos; README logos and Laravel for Rust links. |

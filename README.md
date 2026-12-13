@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://laravel.com/rust"><img src="https://cdn.simpleicons.org/laravel/FF2D20" height="72" alt="Laravel"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://react.dev"><img src="https://cdn.simpleicons.org/react/61DAFB" height="72" alt="React"></a>
+</p>
+
 # Stockroom Web
 
 The browser frontend for Stockroom, an inventory and stock-alert app for a small retailer. It is a
@@ -58,3 +64,27 @@ Content-Security-Policy, `X-Frame-Options`, `nosniff`, no referrer). Build with 
 The frontend and API must share a registrable domain (for example `app.example.com` and `api.example.com`),
 or the browser will not send the `SameSite=Strict` cookie. Add the frontend's origin to the API's
 `FRONTEND_ORIGINS`.
+
+## Documentation
+
+| To learn about | Read |
+|---|---|
+| How the frontend is built: providers, routing, data flow, components | [Architecture](docs/architecture.md) |
+| How it talks to the backend: sign-in, CSRF, CORS, errors, connecting files | [Backend integration](docs/backend-integration.md) |
+| How the three Stockroom projects relate | [The three projects](docs/the-three-repos.md) |
+| All documentation | [docs/README.md](docs/README.md) |
+
+## Framework documentation
+
+- **Laravel for Rust**, the backend framework: [guide](https://laravel.com/rust/docs) · [API reference on docs.rs](https://docs.rs/laravel-rust) · [source](https://github.com/laravel/rust-framework). The Markdown docs for the installed version also ship inside the `laravel-rust` crate (`docs/` in your Cargo registry).
+- **React**: [react.dev](https://react.dev) · **Vite**: [vite.dev](https://vite.dev) · **React Router**: [reactrouter.com](https://reactrouter.com) · **Tailwind CSS**: [tailwindcss.com](https://tailwindcss.com)
+
+## Related projects
+
+| Project | What it is |
+|---|---|
+| `stockroom` | Monolith: Rust and React in one repo, joined by Inertia |
+| `stockroom-api` | Backend only: a Rust JSON API |
+| `stockroom-web` (this repo) | Frontend only: a React single-page app |
+
+How they fit together: [docs/the-three-repos.md](docs/the-three-repos.md).
