@@ -2,13 +2,14 @@ import { useEffect, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
 
 import { useAuth, useMe } from '../auth';
+import { Icon, type IconName } from './icons';
 import { button } from './ui';
 
-const links = [
-    { to: '/', label: 'Stock' },
-    { to: '/alerts', label: 'Alerts' },
-    { to: '/suppliers', label: 'Suppliers' },
-    { to: '/categories', label: 'Categories' },
+const links: { to: string; label: string; icon: IconName }[] = [
+    { to: '/', label: 'Stock', icon: 'boxes' },
+    { to: '/alerts', label: 'Alerts', icon: 'bell' },
+    { to: '/suppliers', label: 'Suppliers', icon: 'truck' },
+    { to: '/categories', label: 'Categories', icon: 'tag' },
 ];
 
 export function Layout({ title, actions, children }: { title: string; actions?: ReactNode; children: ReactNode }) {
@@ -39,9 +40,10 @@ export function Layout({ title, actions, children }: { title: string; actions?: 
                                 to={link.to}
                                 end
                                 className={({ isActive }) =>
-                                    `rounded-md px-3 py-1.5 text-sm ${isActive ? 'bg-zinc-100 font-medium' : 'text-zinc-600 hover:text-zinc-900'}`
+                                    `inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm ${isActive ? 'bg-zinc-100 font-medium' : 'text-zinc-600 hover:text-zinc-900'}`
                                 }
                             >
+                                <Icon name={link.icon} />
                                 {link.label}
                                 {link.to === '/alerts' && open_alerts > 0 && (
                                     <span className="ml-1.5 rounded-full bg-red-600 px-1.5 text-xs text-white">
@@ -56,6 +58,7 @@ export function Layout({ title, actions, children }: { title: string; actions?: 
                             {user.name} · {user.role}
                         </span>
                         <button type="button" onClick={() => void signOut()} className={button('secondary')}>
+                            <Icon name="logout" />
                             Log out
                         </button>
                     </div>

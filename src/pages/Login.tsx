@@ -53,7 +53,7 @@ export default function Login() {
                             className={input}
                         />
                     </Field>
-                    <Button type="submit" loading={processing} className="w-full">
+                    <Button type="submit" icon="login" loading={processing} className="w-full">
                         Log in
                     </Button>
                 </form>

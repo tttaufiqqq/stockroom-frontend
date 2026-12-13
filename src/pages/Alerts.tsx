@@ -76,12 +76,14 @@ export default function Alerts() {
                             </div>
                             <div className="ml-auto flex gap-2">
                                 {alert.status === 'open' && (
-                                    <Button variant="secondary" {...state(alert, 'acknowledgement')}>
+                                    <Button variant="secondary" icon="eye" {...state(alert, 'acknowledgement')}>
                                         Acknowledge
                                     </Button>
                                 )}
                                 {alert.status !== 'resolved' && can.resolve_alerts && (
-                                    <Button {...state(alert, 'resolution')}>Resolve</Button>
+                                    <Button icon="check-circle" {...state(alert, 'resolution')}>
+                                        Resolve
+                                    </Button>
                                 )}
                             </div>
                         </li>

@@ -24,7 +24,13 @@ export default function Categories() {
     return (
         <Layout
             title="Categories"
-            actions={can.manage_catalog && <Button onClick={() => setAdding(true)}>Add category</Button>}
+            actions={
+                can.manage_catalog && (
+                    <Button icon="plus" onClick={() => setAdding(true)}>
+                        Add category
+                    </Button>
+                )
+            }
         >
             {error && <p className="mb-3 text-sm text-red-700">{error.message}</p>}
 
@@ -44,7 +50,7 @@ export default function Categories() {
                         <li key={category.id} className="flex items-center justify-between px-4 py-3">
                             <span className="font-medium">{category.name}</span>
                             {can.manage_catalog && (
-                                <Button variant="danger" onClick={() => setDoomed(category)}>
+                                <Button variant="danger" icon="trash" onClick={() => setDoomed(category)}>
                                     Delete
                                 </Button>
                             )}
@@ -82,10 +88,10 @@ function CategoryForm({ onDone, onCancel }: { onDone: () => void; onCancel: () =
                     <input required value={name} onChange={(event) => setName(event.target.value)} className={input} />
                 </Field>
                 <div className="flex justify-end gap-2">
-                    <Button variant="secondary" onClick={onCancel}>
+                    <Button variant="secondary" icon="x" onClick={onCancel}>
                         Cancel
                     </Button>
-                    <Button type="submit" loading={processing}>
+                    <Button type="submit" icon="save" loading={processing}>
                         Save
                     </Button>
                 </div>

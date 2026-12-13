@@ -1,3 +1,4 @@
+import { Icon } from '../components/icons';
 import { useState, type SubmitEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 
@@ -122,10 +123,11 @@ function Fields({
                 })}
 
                 <div className="flex gap-2 sm:col-span-2">
-                    <Button type="submit" loading={processing}>
+                    <Button type="submit" icon="save" loading={processing}>
                         Save
                     </Button>
                     <Link to={product ? `/products/${product.id}` : '/'} className={button('secondary')}>
+                        <Icon name="x" />
                         Cancel
                     </Link>
                 </div>

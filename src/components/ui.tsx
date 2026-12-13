@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ComponentProps, type ReactNode } from 'react';
 
 import { useAction } from '../hooks';
+import { Icon, type IconName } from './icons';
 
 export const input =
     'w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900';
@@ -27,11 +28,12 @@ export function Spinner() {
 export function Button({
     variant,
     loading = false,
+    icon,
     disabled,
     className = '',
     children,
     ...props
-}: ComponentProps<'button'> & { variant?: keyof typeof variants; loading?: boolean }) {
+}: ComponentProps<'button'> & { variant?: keyof typeof variants; loading?: boolean; icon?: IconName }) {
     return (
         <button
             type="button"
@@ -40,7 +42,7 @@ export function Button({
             aria-busy={loading}
             className={`${button(variant)} ${className}`}
         >
-            {loading && <Spinner />}
+            {loading ? <Spinner /> : icon && <Icon name={icon} />}
             {children}
         </button>
     );
@@ -100,10 +102,10 @@ export function ConfirmDelete({
             <p className="mb-4 text-sm text-zinc-600">This cannot be undone.</p>
             <FormError errors={errors} />
             <div className="flex justify-end gap-2">
-                <Button variant="secondary" onClick={onClose}>
+                <Button variant="secondary" icon="x" onClick={onClose}>
                     Cancel
                 </Button>
-                <Button loading={processing} onClick={() => void destroy()} variant="destructive">
+                <Button loading={processing} icon="trash" onClick={() => void destroy()} variant="destructive">
                     Delete
                 </Button>
             </div>

@@ -24,7 +24,13 @@ export default function Suppliers() {
     return (
         <Layout
             title="Suppliers"
-            actions={can.manage_catalog && <Button onClick={() => setEditing('new')}>Add supplier</Button>}
+            actions={
+                can.manage_catalog && (
+                    <Button icon="plus" onClick={() => setEditing('new')}>
+                        Add supplier
+                    </Button>
+                )
+            }
         >
             {error && <p className="mb-3 text-sm text-red-700">{error.message}</p>}
 
@@ -53,10 +59,10 @@ export default function Suppliers() {
                             </div>
                             {can.manage_catalog && (
                                 <div className="ml-auto flex gap-2">
-                                    <Button variant="secondary" onClick={() => setEditing(supplier)}>
+                                    <Button variant="secondary" icon="pencil" onClick={() => setEditing(supplier)}>
                                         Edit
                                     </Button>
-                                    <Button variant="danger" onClick={() => setDoomed(supplier)}>
+                                    <Button variant="danger" icon="trash" onClick={() => setDoomed(supplier)}>
                                         Delete
                                     </Button>
                                 </div>
@@ -130,10 +136,10 @@ function SupplierForm({
                     </Field>
                 ))}
                 <div className="flex justify-end gap-2">
-                    <Button variant="secondary" onClick={onCancel}>
+                    <Button variant="secondary" icon="x" onClick={onCancel}>
                         Cancel
                     </Button>
-                    <Button type="submit" loading={processing}>
+                    <Button type="submit" icon="save" loading={processing}>
                         Save
                     </Button>
                 </div>

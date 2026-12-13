@@ -1,3 +1,4 @@
+import { Icon } from '../components/icons';
 import { useState } from 'react';
 import { Link } from 'react-router';
 
@@ -53,6 +54,7 @@ export default function Dashboard() {
             actions={
                 can.manage_catalog && (
                     <Link to="/products/new" className={button()}>
+                        <Icon name="plus" />
                         Add product
                     </Link>
                 )
@@ -117,7 +119,11 @@ export default function Dashboard() {
                                     <StockBadge low={product.is_low} quantity={product.current_quantity} />
                                 </td>
                                 <td className="px-4 py-2 text-right">
-                                    <Button variant="secondary" onClick={() => setSelected(product.product_id)}>
+                                    <Button
+                                        variant="secondary"
+                                        icon="clipboard"
+                                        onClick={() => setSelected(product.product_id)}
+                                    >
                                         Record
                                     </Button>
                                 </td>
@@ -137,7 +143,7 @@ export default function Dashboard() {
             {active && (
                 <Modal title={active.name} onClose={() => setSelected(null)}>
                     <MovementForm key={active.product_id} product={active} onDone={recorded} />
-                    <Button variant="secondary" onClick={() => setSelected(null)} className="mt-3 w-full">
+                    <Button variant="secondary" icon="x" onClick={() => setSelected(null)} className="mt-3 w-full">
                         Close
                     </Button>
                 </Modal>

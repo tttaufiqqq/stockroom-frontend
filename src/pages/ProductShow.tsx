@@ -1,3 +1,4 @@
+import { Icon } from '../components/icons';
 import { Link, useParams, useSearchParams } from 'react-router';
 
 import { useAuth, useMe } from '../auth';
@@ -20,6 +21,7 @@ export default function ProductShow() {
             actions={
                 can.manage_catalog && (
                     <Link to={`/products/${id}/edit`} className={button('secondary')}>
+                        <Icon name="pencil" />
                         Edit
                     </Link>
                 )
@@ -106,9 +108,10 @@ function Details({
                                 <button
                                     type="button"
                                     onClick={() => onPage(transactions.current_page - 1)}
-                                    className="cursor-pointer hover:underline"
+                                    className="inline-flex cursor-pointer items-center gap-1 hover:underline"
                                 >
-                                    ← Newer
+                                    <Icon name="arrow-left" />
+                                    Newer
                                 </button>
                             ) : (
                                 <span />
@@ -117,9 +120,10 @@ function Details({
                                 <button
                                     type="button"
                                     onClick={() => onPage(transactions.current_page + 1)}
-                                    className="cursor-pointer hover:underline"
+                                    className="inline-flex cursor-pointer items-center gap-1 hover:underline"
                                 >
-                                    Older →
+                                    Older
+                                    <Icon name="arrow-right" />
                                 </button>
                             )}
                         </div>

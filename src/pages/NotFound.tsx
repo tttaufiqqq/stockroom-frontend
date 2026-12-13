@@ -1,3 +1,4 @@
+import { Icon } from '../components/icons';
 import { Link } from 'react-router';
 
 export default function NotFound() {
@@ -7,7 +8,8 @@ export default function NotFound() {
                 <span className="border-r border-zinc-200 pr-4 text-lg font-medium text-zinc-900">404</span>
                 <p className="text-sm">
                     That page doesn't exist.{' '}
-                    <Link to="/" className="underline">
+                    <Link to="/" className="inline-flex items-center gap-1 underline">
+                        <Icon name="arrow-left" />
                         Back to stock
                     </Link>
                 </p>

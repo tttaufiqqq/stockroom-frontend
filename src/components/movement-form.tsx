@@ -90,7 +90,7 @@ export function MovementForm({ product, onDone }: { product: ProductStock; onDon
                 <span className={after < 0 ? 'text-red-700' : 'text-zinc-600'}>
                     Stock: {product.current_quantity} → <strong>{after}</strong>
                 </span>
-                <Button type="submit" loading={processing} disabled={quantity === 0 || after < 0}>
+                <Button type="submit" icon="clipboard" loading={processing} disabled={quantity === 0 || after < 0}>
                     Record
                 </Button>
             </div>
