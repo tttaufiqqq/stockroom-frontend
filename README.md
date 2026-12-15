@@ -86,8 +86,8 @@ or the browser will not send the `SameSite=Strict` cookie. Add the frontend's or
 
 | Project | What it is |
 |---|---|
-| `stockroom` | Monolith: Rust and React in one repo, joined by Inertia |
-| `stockroom-api` | Backend only: a Rust JSON API |
-| `stockroom-web` (this repo) | Frontend only: a React single-page app |
+| [`stockroom`](https://github.com/tttaufiqqq/stockroom-monolith) | Monolith: Rust and React in one repo, joined by Inertia |
+| [`stockroom-api`](https://github.com/tttaufiqqq/stockroom-api) | Backend only: a Rust JSON API |
+| [`stockroom-web`](https://github.com/tttaufiqqq/stockroom-frontend) (this repo) | Frontend only: a React single-page app |
 
 How they fit together: [docs/the-three-repos.md](docs/the-three-repos.md).
