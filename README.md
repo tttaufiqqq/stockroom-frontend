@@ -6,6 +6,9 @@
 
 # Stockroom Web
 
+> **This is a learning project.** It is the frontend half of a split app, built to practise running a backend and a frontend as separate repositories.
+> It has not been reviewed or hardened for production use, so don't rely on it for real stock data.
+
 The browser frontend for Stockroom, an inventory and stock-alert app for a small retailer. It is a
 single-page app (Vite, React, TypeScript, Tailwind, React Router) that talks to the separate
 `stockroom-api` over HTTP and nothing else.
